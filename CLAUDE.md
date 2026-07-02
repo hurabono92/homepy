@@ -4,18 +4,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository overview
 
-This is a scratch/sandbox directory, not a structured project. There is no build system, package manager, test suite, or dependency configuration (no `requirements.txt`, `package.json`, `Makefile`, etc.).
+This repo hosts a static website for 엔젤요양원 (Angel Nursing Home) at the root — `index.html`, `style.css`, `script.js`. No build system, package manager, or dependencies; it's plain HTML/CSS/JS meant to be deployed as-is.
 
-Current contents:
-- `main.py` — a small Python script (currently prints "안녕" 10 times).
-- `a.py` — empty Python file.
-- `asdf.c` — empty C file.
+It also contains a few unrelated scratch files left over from earlier experimentation: `main.py`, `a.py`, `asdf.c`. These are not part of the website.
 
-## Running code
+## Running / previewing
 
-- Python files: `python <file>.py`
-- The C file has no build configuration yet; compile manually with `gcc asdf.c -o asdf` if it gains content.
+- Open `index.html` directly in a browser, or serve the folder with any static file server.
+- No build or install step is required.
 
-## Notes for future work
+## Deployment
 
-Since this repo has no established structure, conventions, or dependencies, don't assume any exist — check the actual files present before relying on a particular language, framework, or layout.
+Intended deployment target is **Cloudflare Pages**, connected to this repo's **GitHub** remote. Cloudflare Pages auto-deploys on push once connected — no build command is needed since the site is static (root directory = output directory).
+
+## Custom agent
+
+`.claude/agents/홈피.md` defines a subagent scoped to building/editing this website (HTML/CSS/JS only, no frameworks or backend unless asked).
+
+## Conventions used on this site
+
+- Fonts: Noto Serif KR (headings) + Noto Sans KR (body) via Google Fonts.
+- Color palette: warm ivory/cream background with deep sage green and gold accents (`:root` variables in `style.css`).
+- Content (address, phone, email) is currently placeholder data and should be replaced with real values before going live.
